@@ -26,21 +26,18 @@ const skillCategories = [
 export function Skills() {
   return (
     <section id="skills" className="section-padding">
-      <div className="container" data-aos="fade-up">
+      <div className="container">
         <div className="section-header">
-          <div className="section-subtitle">Capabilities</div>
-          <h2 className="section-title">Technical Domains</h2>
+          <h2 className="section-title">Skills</h2>
         </div>
         <div className="skills-grid-redesign">
-          {skillCategories.map((cat, index) => (
+          {skillCategories.map((cat) => (
             <div
               key={cat.title}
               className="skill-category-card"
-              data-aos="fade-up"
-              data-aos-delay={100 * (index + 1)}
             >
               <h3 className="category-title">
-                <i className={`bi ${cat.icon}`}></i> {cat.title}
+                <i className={`bi ${cat.icon}`} aria-hidden="true"></i> {cat.title}
               </h3>
               <div className="skill-tags">
                 {cat.skills.map((skill) => (

@@ -11,16 +11,16 @@ export type Experience = {
 export const experienceList: Experience[] = [
   {
     id: "grandfleet",
-    role: "Co-founder & Lead Level Designer",
+    role: "Co-founder & Lead Game Designer",
     company: "GRANDFLEET",
     period: "January 2020 - Present",
     alignment: "left",
     icon: "bi-rocket",
     bullets: [
-      "Established and executed company vision and strategic direction as co-founder.",
+      "Co-founded the studio; shipped Drawnscape, ASMR Fruit Merge and Drive-Train on Google Play.",
+      "Built Parcel Jam solo, end to end: design, code and all 150 levels.",
       "Oversee the design and implementation of game levels, mentoring the level design team.",
-      "Lead development of new level concepts and prototypes.",
-      "Cultivate partnerships and maintain stakeholder relationships."
+      "Lead development of new level concepts and prototypes."
     ]
   },
   {

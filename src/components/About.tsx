@@ -1,32 +1,37 @@
 import React from "react";
 import Image from "next/image";
+import { yearsOfExperience } from "../data/site";
 
-const stats = [
-  { label: "Experience", value: "5+ Years" },
-  { label: "Location", value: "Dhaka, BD" },
-  { label: "Status", value: "Available" },
+const achievements = [
+  { icon: "bi-trophy", text: "5th place, BUET Game Jam 2023" },
+  { icon: "bi-code-square", text: "ICPC Dhaka Regional 2023, onsite finalist (183rd)" },
+  { icon: "bi-award", text: "Runner-up, intra-department software competition" },
 ];
 
 export function About() {
+  const stats = [
+    { label: "Experience", value: `${yearsOfExperience()}+ Years` },
+    { label: "Location", value: "Dhaka, BD" },
+    { label: "Education", value: "BSc CSE, SMUCT" },
+    { label: "Status", value: "Open to work" },
+  ];
   return (
     <section id="about" className="section-padding">
-      <div className="container" data-aos="fade-up">
+      <div className="container">
         <div className="section-header">
-          <div className="section-subtitle">Identification</div>
-          <h2 className="section-title">Who I Am</h2>
+          <h2 className="section-title">About</h2>
         </div>
         <div className="about-grid">
-          <div className="profile-card" data-aos="fade-right" data-aos-delay="100">
+          <div className="profile-card">
             <div className="profile-img-wrapper">
               <Image
                 src="/assets/img/Potfolio_Pic_V2.webp"
                 alt="Tasif Hossain Emon"
                 width={640}
                 height={640}
+                sizes="(max-width: 991px) 90vw, 280px"
               />
             </div>
-            <h3 className="profile-name">Tasif Hossain Emon</h3>
-            <div className="profile-role">Game Developer &amp; Level Designer</div>
             <ul className="profile-details-list">
               {stats.map((s) => (
                 <li key={s.label} className="profile-detail-item">
@@ -37,13 +42,26 @@ export function About() {
             </ul>
           </div>
 
-          <div className="about-bio-card" data-aos="fade-left" data-aos-delay="200">
+          <div className="about-bio-card">
             <p className="bio-lead">
-              A passionate Unity game developer and game designer with 5+ years of experience creating immersive gaming experiences, specializing in bringing innovative concepts to life through clean code and captivating level design.
+              I&apos;m a game designer who builds what I design. In {yearsOfExperience()} years I&apos;ve gone from junior Unity developer to leading design teams. Today I co-run GRANDFLEET, where we ship our own mobile games, and lead game design at Ghost Interactive.
             </p>
             <p className="bio-text">
-              I have robust experience creating games both in a team and individually, delivering on project requirements across a range of technology stacks. I stay poised and committed to listening carefully to critiques and requests, incorporating feedback to boost project outcomes beyond expectations. Beyond game development, I&apos;m a competitive programmer, and I&apos;m deeply invested in creating educational gaming experiences and exploring procedural content generation.
+              My focus is the part players feel: level flow and pacing, progression loops, and tuning numbers until a mechanic is fun rather than just functional. I prototype in Unity myself, so ideas get tested in-engine instead of staying on paper.
             </p>
+            <p className="bio-text">
+              Outside of work I do competitive programming, and I keep coming back to procedural generation: worlds, forests and levels built from rules rather than by hand.
+            </p>
+            <div className="achievements">
+              <div className="info-meta-label">Recognition</div>
+              <ul>
+                {achievements.map((a) => (
+                  <li key={a.text}>
+                    <i className={`bi ${a.icon}`} aria-hidden="true"></i> {a.text}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>

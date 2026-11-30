@@ -21,7 +21,7 @@
 
   --text-primary: #F1F5F9;
   --text-secondary: #94A3B8;
-  --text-muted: #64748B;
+  --text-muted: #8A97AB; /* was #64748B: failed WCAG AA on small text */
 
   /* Typography: --font-heading / --font-body are supplied by next/font in layout.tsx */
 
@@ -179,9 +179,9 @@ a:hover {
   align-items: center;
   position: relative;
   padding: 8rem 0 4rem;
-  background: radial-gradient(circle at 70% 30%, rgba(212, 175, 55, 0.05) 0%, transparent 60%),
-              linear-gradient(180deg, rgba(13, 15, 18, 0.4) 0%, rgba(13, 15, 18, 0.95) 100%),
-              url('/assets/img/CoverBG3.webp') center/cover no-repeat;
+  /* The opaque GenerativeBackground canvas covers this entirely, so no image here
+     (CoverBG3.webp used to be downloaded on every visit and never seen). */
+  background: var(--bg-primary);
   overflow: hidden;
 }
 
@@ -745,25 +745,32 @@ a:hover {
   transition: transform var(--transition-normal), opacity var(--transition-normal);
 }
 
-/* Cards with a demo GIF cross-fade into it on hover... */
-.project-card-redesign:hover .project-media-container.has-gif img.static-img {
-  opacity: 0;
+/* Cards with a demo clip cross-fade into it on hover (see ProjectMedia.tsx)... */
+.media-frame {
+  position: absolute;
+  inset: 0;
 }
 
-.project-card-redesign:hover .project-media-container.has-gif img.gif-img {
+.demo-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.project-card-redesign:hover .media-frame.has-video .demo-video,
+.title-row:hover .media-frame.has-video .demo-video,
+.media-frame.has-video:focus-within .demo-video {
   opacity: 1;
 }
 
-.project-media-container img.gif-img {
-  position: absolute;
-  top: 0;
-  left: 0;
-  opacity: 0;
-}
-
 /* ...cards without one just get a subtle Ken Burns zoom instead. */
-.project-card-redesign:hover .project-media-container:not(.has-gif) img.static-img {
-  transform: scale(1.08);
+.project-card-redesign:hover .media-frame:not(.has-video) img.static-img,
+.title-row:hover .media-frame:not(.has-video) img.static-img {
+  transform: scale(1.06);
 }
 
 .project-status-badge {
@@ -979,7 +986,11 @@ footer.redesign-footer {
   .nav-links {
     position: fixed;
     top: 0;
-    right: -100%;
+    right: 0;
+    /* Off-canvas via transform + visibility: a negative `right` widened the page
+       (horizontal scroll on phones) and left the hidden links tabbable. */
+    transform: translateX(100%);
+    visibility: hidden;
     width: 280px;
     height: 100vh;
     background: var(--bg-secondary);
@@ -987,13 +998,14 @@ footer.redesign-footer {
     flex-direction: column;
     padding: 6rem 2rem 2rem;
     gap: 1.5rem;
-    transition: right var(--transition-normal);
+    transition: transform var(--transition-normal), visibility var(--transition-normal);
     box-shadow: -10px 0 30px rgba(0, 0, 0, 0.8);
     z-index: 999;
   }
 
   body.mobile-nav-active .nav-links {
-    right: 0;
+    transform: none;
+    visibility: visible;
   }
 }
 

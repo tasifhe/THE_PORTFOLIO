@@ -1,42 +1,25 @@
 import React from "react";
-import { GenerativeBackground } from "./GenerativeBackground";
 import Link from "next/link";
+import { GenerativeBackground } from "./GenerativeBackground";
 
 export function Hero() {
   return (
     <section id="hero" className="hero-redesign">
       <GenerativeBackground />
-      <div className="container" style={{ position: "relative", zIndex: 2 }}>
-        <div className="hero-content-wrapper">
-          <div className="hero-label" data-aos="fade-down" data-aos-delay="100">
-            <span className="hero-label-dot"></span> STATUS: ONLINE
-          </div>
-          <h1 className="hero-main-title" data-aos="fade-up" data-aos-delay="200">
-            TASIF <span className="highlight" data-text="HOSSAIN EMON">HOSSAIN EMON</span>
-          </h1>
-          <h2 className="hero-subtitle" data-aos="fade-up" data-aos-delay="300">
-            Game Developer &amp; Level Designer<span className="blinking-cursor">_</span>
-          </h2>
-          <p className="hero-description" data-aos="fade-up" data-aos-delay="400">
-            Architecting robust systems, specialized toolkits, and expansive procedural worlds for next-generation interactive experiences.
-          </p>
-          <div className="hero-actions" data-aos="fade-up" data-aos-delay="500">
-            <Link href="#work" className="btn-primary-gold">
-              <i className="bi bi-folder-fill"></i> VIEW ARCHIVES
-            </Link>
-            <Link href="#contact" className="btn-outline-gold">
-              <i className="bi bi-chat-dots-fill"></i> INITIATE CONTACT
-            </Link>
-            <a href="/assets/CV/CV.pdf" download="Tasif_Hossain_Emon_CV.pdf" className="btn-outline-gold">
-              <i className="bi bi-download"></i> DOWNLOAD CV
-            </a>
-          </div>
+      <div className="container hero-layout">
+        <p className="hero-kicker">Lead Game Designer · Dhaka, Bangladesh</p>
+        <h1 className="hero-main-title">Tasif Hossain Emon</h1>
+        <p className="hero-description">
+          I design levels, systems and progression, and build them myself in Unity. Co-founder of{" "}
+          <a href="https://grandfleet.studio" target="_blank" rel="noopener noreferrer">GRANDFLEET</a>, where we make our own
+          mobile games, and lead game designer at Ghost Interactive.
+        </p>
+        <div className="hero-links">
+          <Link href="#titles">Featured games <i className="bi bi-arrow-down" aria-hidden="true"></i></Link>
+          <a href="/assets/CV/CV.pdf" download="Tasif_Hossain_Emon_CV.pdf">Download CV</a>
+          <Link href="#contact">Contact</Link>
         </div>
       </div>
-      <a href="#about" className="scroll-cue" aria-label="Scroll to About section">
-        <span className="scroll-cue-mouse"><span className="scroll-cue-wheel"></span></span>
-        <span className="scroll-cue-label">SCROLL</span>
-      </a>
     </section>
   );
 }

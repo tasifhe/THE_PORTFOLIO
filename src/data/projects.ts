@@ -2,9 +2,15 @@ export type Project = {
   slug: string;
   title: string;
   category: string[];
-  status: "Completed" | "In Progress";
+  status: "Released" | "Completed" | "In Progress" | "Coming Soon";
+  /** Shown first, in the "Shipped & upcoming titles" showcase. */
+  featured?: boolean;
   heroImage?: string;
-  demoGif?: string;
+  /** Short, muted, looping MP4 that plays when a card is hovered. */
+  demoVideo?: string;
+  /** YouTube video id for an embedded trailer on the detail page. */
+  youtubeId?: string;
+  storeUrl?: string;
   hook: string;
   problem: string;
   approach: string;
@@ -18,6 +24,63 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "drive-train",
+    title: "Drive-Train",
+    category: ["Mobile", "Systems"],
+    status: "Released",
+    featured: true,
+    hook: "Build a train, survive the wasteland and bring an underground rail shelter back to life. Out now on Google Play.",
+    problem: "A survival-builder needs two loops that feed each other: a base you want to grow and expeditions worth risking. Without that, it turns into either an idle game or a repetitive runner.",
+    approach: "Expeditions through the Lush Forest, Dark Forest and Desert bring back wood, stone and loot, which go into the train (carts, cannons, mods) and into Shelter 7 (Upgrade Room, Research Room, Control Hub, Bot Deck, new settlers). Each run pushes the line further, and each upgrade makes the next run possible.",
+    results: "Shipped on Google Play with cloud saves, Google Play Games sign-in, ads and in-app purchases.",
+    techStack: ["Unity", "C#", "Unity Cloud Save", "Unity LevelPlay", "Unity IAP", "Android"],
+    studioOrClient: { label: "Studio", name: "GRANDFLEET" },
+    completionDate: "2026",
+    duration: "Live",
+    role: "Game Design & Development",
+    screenshots: [],
+    heroImage: "/assets/img/games/drive-train.jpg",
+    youtubeId: "o4w97BcDG6g",
+    storeUrl: "https://play.google.com/store/apps/details?id=com.grandfleet.drivetrain",
+  },
+  {
+    slug: "parcel-jam",
+    title: "Parcel Jam",
+    category: ["Mobile", "Puzzle"],
+    status: "Coming Soon",
+    featured: true,
+    hook: "A van-sort puzzle: tap vans to the docks, match parcel colours and clear the depot before the tray fills up. Built solo, from design to release build.",
+    problem: "Sort puzzles often fall back on random boards, so a win feels like luck. I wanted every level to be solvable by planning ahead, while 150 levels still felt fresh.",
+    approach: "Parcels arrive in a fixed order, so a better plan always wins. Pressure comes from limited docks and vans that block each other. New twists arrive steadily: turntables, garages, car lifts, locks and keys, two-colour vans, and fragile, oversized and express parcels. Boss boards, Rush combos, a morning/noon/night shift structure and Undo/Swap/Valet/Tray+ boosters set the pacing.",
+    results: "150 hand-tuned levels across three shifts, with boss levels.",
+    techStack: ["Unity 6", "C#", "URP", "Unity LevelPlay", "Android"],
+    studioOrClient: { label: "Studio", name: "GRANDFLEET" },
+    completionDate: "Coming Soon",
+    duration: "In Development",
+    role: "Solo Developer: Design, Code, Levels",
+    screenshots: [],
+    heroImage: "/assets/img/games/parcel-jam.jpg",
+    youtubeId: "_nXRMXtL7BU",
+  },
+  {
+    slug: "tap-arrow-flow",
+    title: "Tap Arrow Flow",
+    category: ["3D", "Mobile", "Puzzle"],
+    status: "Coming Soon",
+    featured: true,
+    hook: "A 3D arrow puzzle: tap the arrows out of a 3D shape in the right order to reveal the model hidden inside. 500+ levels to untangle.",
+    problem: "Arrow-escape puzzles are usually flat grids. Moving them into 3D adds depth and a reveal payoff, but every level has to stay readable from any camera angle.",
+    approach: "Arrows are packed around a hidden 3D model, and each one can only leave if its path is clear. Players rotate the shape to read blocking order, and clearing the puzzle reveals the model, which rewards every level.",
+    results: "500+ levels.",
+    techStack: ["Unity", "C#", "Unity LevelPlay", "Android"],
+    studioOrClient: { label: "Studio", name: "GRANDFLEET" },
+    completionDate: "Coming Soon",
+    duration: "In Development",
+    role: "Game Design & Development",
+    screenshots: [],
+    heroImage: "/assets/img/games/tap-arrow-flow.jpg",
+  },
   {
     slug: "pgw",
     title: "Procedural World Generation",
@@ -37,7 +100,7 @@ export const projects: Project[] = [
       { src: "/assets/img/PGW/PGW_SS1 (3).jpg", caption: "Compute-shader density field calculations rendering in real-time." }
     ],
     heroImage: "/assets/img/PGW/PGW_Infinite.webp",
-    demoGif: "/assets/img/PGW/PGWmin_GIF.gif",
+    demoVideo: "/assets/img/PGW/pgw-demo.mp4",
   },
   {
     slug: "rawwar",
@@ -59,7 +122,7 @@ export const projects: Project[] = [
       { src: "/assets/img/RAWWAR/ProjectRawWar.webp", caption: "Key art for Project RAWWAR." }
     ],
     heroImage: "/assets/img/RAWWAR/RAWWAR_MAINMENU.webp",
-    demoGif: "/assets/img/RAWWAR/RawWar_GIF.gif",
+    demoVideo: "/assets/img/RAWWAR/rawwar-demo.mp4",
   },
   {
     slug: "tpc",
@@ -103,27 +166,29 @@ export const projects: Project[] = [
       { src: "/assets/img/Screenshot 2025-02-04 022124.webp", caption: "Dense canopy distribution viewed from a low flythrough angle in-editor." }
     ],
     heroImage: "/assets/img/PGWF/PGW_2_FOREST_(1)-min.webp",
-    demoGif: "/assets/img/PGWF/PGW_Forest_GIF.gif",
+    demoVideo: "/assets/img/PGWF/forest-demo.mp4",
   },
   {
     slug: "drawnscape",
     title: "Drawnscape",
-    category: ["2D", "Mechanics", "Tools"],
-    status: "Completed",
-    hook: "A 2D puzzle-platformer built around a custom real-time line-drawing physics mechanic.",
-    problem: "Standard physics colliders do not support dynamic, user-generated geometry well. Needed a performant way for players to draw custom collision lines that instantly react to rigidbody entities.",
-    approach: "Developed a custom mesh generation algorithm that converts 2D screen-space mouse strokes into optimized PolygonCollider2D paths in real-time, handling edge simplifications to keep physics calculations cheap.",
-    techStack: ["Unity", "C#", "Physics2D", "Mesh Generation"],
+    category: ["2D", "Mobile", "Level Design", "Puzzle"],
+    status: "Released",
+    hook: "A physics drawing puzzle: sketch ramps, bridges and platforms, then walk the stickman across them. I designed the levels.",
+    problem: "In a game where you can draw anything, the obvious line solves most rooms. Each level had to rule out the easy answer so the player has to think about shape, weight and balance, without feeling unfair.",
+    approach: "I broke each room up deliberately, with gaps, overhangs and drops placed so every crossing needs a different kind of shape. Because drawings have real weight and fall, tip and slide, I tuned layouts around how shapes behave, not just where they reach. Difficulty ramps through the level order, and the objectives (time, objects drawn, line used) give strong players a reason to replay.",
+    techStack: ["Unity 2D", "Level Design", "Box2D Physics", "Android"],
     studioOrClient: { label: "Studio", name: "GRANDFLEET" },
     completionDate: "12 Mar, 2024",
     duration: "1 Month",
-    role: "Lead Developer",
+    role: "Level Designer",
     screenshots: [
-      { src: "/assets/img/Drawnscape/FeatureGraphic.webp", caption: "Real-time conversion of screen-space strokes into 2D mesh colliders." },
-      { src: "/assets/img/Drawnscape/FeatureGraphic2.webp", caption: "Dynamic physics interactions between player rigidbodies and generated lines." },
-      { src: "/assets/img/Drawnscape/FeatureGraphic_3.webp", caption: "Edge simplification algorithm actively reducing collider complexity." }
+      { src: "/assets/img/Drawnscape/FeatureGraphic.webp", caption: "Draw mode: whatever the player sketches becomes a solid physics object." },
+      { src: "/assets/img/Drawnscape/FeatureGraphic2.webp", caption: "Rooms are broken up so each gap needs a different shape to cross." },
+      { src: "/assets/img/Drawnscape/FeatureGraphic_3.webp", caption: "Drawings have weight, so a shape has to hold up as well as reach." }
     ],
     heroImage: "/assets/img/Drawnscape/Drawnscape_Front_IMG.webp",
+    youtubeId: "0jO56hFfsH8",
+    storeUrl: "https://play.google.com/store/apps/details?id=com.Grandfleet.Drawnscape",
   },
   {
     slug: "pcp",

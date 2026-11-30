@@ -39,21 +39,20 @@ export function Contact() {
 
   return (
     <section id="contact" className="section-padding">
-      <div className="container" data-aos="fade-up">
+      <div className="container">
         <div className="section-header">
-          <div className="section-subtitle">Get In Touch</div>
-          <h2 className="section-title">Communications</h2>
+          <h2 className="section-title">Contact</h2>
         </div>
         <div className="contact-grid">
-          <div className="contact-info-card" data-aos="fade-right" data-aos-delay="100">
+          <div className="contact-info-card">
             <p className="bio-text" style={{ marginBottom: 0 }}>
-              Have a project in mind or an opportunity to discuss? Send a transmission — I typically respond within a day or two.
+              Have a role, a project or a game you want to talk about? Email me or use the form. I usually reply within a day or two.
             </p>
             <div className="contact-links-list">
               {links.map((item) => {
                 const content = (
                   <>
-                    <i className={`bi ${item.icon}`}></i>
+                    <i className={`bi ${item.icon}`} aria-hidden="true"></i>
                     <div>
                       <div className="profile-detail-label">{item.label}</div>
                       <div>{item.value}</div>
@@ -79,35 +78,38 @@ export function Contact() {
             </div>
           </div>
 
-          <form onSubmit={handleSubmit} className="contact-form-card" data-aos="fade-left" data-aos-delay="200">
+          <form onSubmit={handleSubmit} className="contact-form-card">
             <div className="form-group-redesign">
-              <label htmlFor="name-field" className="form-label-redesign">Sender Name</label>
-              <input type="text" name="name" id="name-field" className="form-control-redesign" required />
+              <label htmlFor="name-field" className="form-label-redesign">Name</label>
+              <input type="text" name="name" id="name-field" className="form-control-redesign" autoComplete="name" maxLength={100} required />
             </div>
             <div className="form-group-redesign">
-              <label htmlFor="email-field" className="form-label-redesign">Return Address</label>
-              <input type="email" name="email" id="email-field" className="form-control-redesign" required />
+              <label htmlFor="email-field" className="form-label-redesign">Email</label>
+              <input type="email" name="email" id="email-field" className="form-control-redesign" autoComplete="email" maxLength={200} required />
             </div>
             <div className="form-group-redesign">
               <label htmlFor="subject-field" className="form-label-redesign">Subject</label>
-              <input type="text" name="subject" id="subject-field" className="form-control-redesign" required />
+              <input type="text" name="subject" id="subject-field" className="form-control-redesign" maxLength={150} required />
             </div>
             <div className="form-group-redesign">
-              <label htmlFor="message-field" className="form-label-redesign">Message Body</label>
-              <textarea name="message" id="message-field" className="form-control-redesign" rows={5} required></textarea>
+              <label htmlFor="message-field" className="form-label-redesign">Message</label>
+              <textarea name="message" id="message-field" className="form-control-redesign" rows={5} maxLength={5000} required></textarea>
+            </div>
+            {/* Honeypot: hidden from people, filled in by most spam bots. */}
+            <div className="hp-field" aria-hidden="true">
+              <label htmlFor="website-field">Website</label>
+              <input type="text" name="website" id="website-field" tabIndex={-1} autoComplete="off" />
             </div>
 
-            {status === "error" && (
-              <p style={{ color: "var(--accent-gold)", fontSize: "0.875rem", marginBottom: "1rem" }}>{errorMessage}</p>
-            )}
-            {status === "success" && (
-              <p style={{ color: "var(--accent-gold)", fontSize: "0.875rem", marginBottom: "1rem" }}>
-                Message transmitted successfully. I will get back to you soon.
-              </p>
-            )}
+            <div aria-live="polite">
+              {status === "error" && <p className="form-status form-status--error">{errorMessage}</p>}
+              {status === "success" && (
+                <p className="form-status form-status--ok">Thanks, your message was sent. I&apos;ll get back to you soon.</p>
+              )}
+            </div>
 
             <button type="submit" className="btn-primary-gold" disabled={status === "loading"} style={{ width: "100%", justifyContent: "center" }}>
-              <i className="bi bi-send"></i> {status === "loading" ? "Transmitting..." : "Transmit Message"}
+              {status === "loading" ? "Sending..." : "Send message"}
             </button>
           </form>
         </div>

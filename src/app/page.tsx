@@ -1,5 +1,6 @@
 import React from "react";
 import { Hero } from "../components/Hero";
+import { FeaturedTitles } from "../components/FeaturedTitles";
 import { About } from "../components/About";
 import { Experience } from "../components/Experience";
 import { Skills } from "../components/Skills";
@@ -8,8 +9,9 @@ import { Contact } from "../components/Contact";
 
 export default function Home() {
   return (
-    <main className="main">
+    <main id="main" className="main home-main">
       <Hero />
+      <FeaturedTitles />
       <About />
       <Experience />
       <Skills />
