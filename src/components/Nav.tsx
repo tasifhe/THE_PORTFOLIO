@@ -3,8 +3,8 @@ import Link from "next/link";
 import React, { useEffect, useState } from "react";
 
 const links = [
-  { href: "/#titles", label: "Work" },
   { href: "/#about", label: "About" },
+  { href: "/#titles", label: "Projects" },
   { href: "/#experience", label: "Experience" },
   { href: "/#contact", label: "Contact" },
 ];

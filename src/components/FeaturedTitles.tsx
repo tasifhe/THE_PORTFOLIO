@@ -12,8 +12,8 @@ export function FeaturedTitles() {
     <section id="titles" className="section-padding">
       <div className="container">
         <div className="section-header">
-          <h2 className="section-title">Featured Games</h2>
-          <p className="section-lede">Games I&apos;ve designed and shipped, or am shipping, at GRANDFLEET.</p>
+          <h2 className="section-title">Featured Projects</h2>
+          <p className="section-lede">A few projects I&apos;ve designed and built, from released games to titles in development.</p>
         </div>
 
         <div className="titles-list">

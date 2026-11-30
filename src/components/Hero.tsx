@@ -15,7 +15,7 @@ export function Hero() {
           mobile games, and lead game designer at Ghost Interactive.
         </p>
         <div className="hero-links">
-          <Link href="#titles">Featured games <i className="bi bi-arrow-down" aria-hidden="true"></i></Link>
+          <Link href="#titles">Featured projects <i className="bi bi-arrow-down" aria-hidden="true"></i></Link>
           <a href="/assets/CV/CV.pdf" download="Tasif_Hossain_Emon_CV.pdf">Download CV</a>
           <Link href="#contact">Contact</Link>
         </div>

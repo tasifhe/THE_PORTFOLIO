@@ -11,8 +11,8 @@ export default function Home() {
   return (
     <main id="main" className="main home-main">
       <Hero />
-      <FeaturedTitles />
       <About />
+      <FeaturedTitles />
       <Experience />
       <Skills />
       <WorkGrid />
