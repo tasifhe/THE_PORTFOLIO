@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
+import { CONTACT_EMAIL } from "../../../data/site";
 
-const CONTACT_EMAIL = "tasif.grandfleet@gmail.com";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const LIMITS = { name: 100, email: 200, subject: 150, message: 5000 } as const;
 

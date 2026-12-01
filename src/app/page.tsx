@@ -1,10 +1,10 @@
 import React from "react";
 import { Hero } from "../components/Hero";
-import { FeaturedTitles } from "../components/FeaturedTitles";
 import { About } from "../components/About";
-import { Experience } from "../components/Experience";
-import { Skills } from "../components/Skills";
+import { FeaturedTitles } from "../components/FeaturedTitles";
+import { DesignCraft } from "../components/DesignCraft";
 import { WorkGrid } from "../components/WorkGrid";
+import { Experience } from "../components/Experience";
 import { Contact } from "../components/Contact";
 
 export default function Home() {
@@ -13,9 +13,9 @@ export default function Home() {
       <Hero />
       <About />
       <FeaturedTitles />
-      <Experience />
-      <Skills />
+      <DesignCraft />
       <WorkGrid />
+      <Experience />
       <Contact />
     </main>
   );

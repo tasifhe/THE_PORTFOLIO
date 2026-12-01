@@ -6,19 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Tasif Hossain Emon's portfolio site ("THE Portfolio" — game designer/Unity developer), mid-migration
-from a static Bootstrap/vanilla-JS template into a Next.js App Router app. Both halves currently coexist:
-
-- **New app** — `src/` — React/TypeScript, App Router, is what actually renders the site.
-- **Legacy static site** — `public/assets/` — the pre-migration HTML-template's CSS, vanilla JS, and
-  vendor libraries. It isn't a separate deployable; the new app pulls specific files from it directly
-  (see "How the legacy assets are wired in" below). `ARCHITECTURE.md` documents this legacy static
-  architecture in detail (its "Directory Structure" and CSS-layer docs are still accurate for
-  `public/assets/`; its build/deploy instructions predate the Next.js migration and no longer apply).
-
-`PREVIOUS_SESSION_TRANSCRIPT.md` is a log from an earlier AI session that audited the old static site
-(broken contact form, dead buttons, typos, inconsistent "years of experience" copy, etc.). Useful
-background on known content issues, but don't treat it as reflecting the current `src/` code.
+Tasif Hossain Emon's portfolio site ("THE Portfolio" — Lead Game Designer, Level Designer & Co-founder of GRANDFLEET), built on **Next.js App Router** (`src/`) with TypeScript and a single consolidated minimal stylesheet.
 
 ## Commands
 
@@ -29,71 +17,40 @@ npm run start    # next start — serve a production build
 npm run lint     # eslint (flat config: eslint.config.mjs)
 ```
 
-There is no test suite / test runner configured in this repo.
-
-`.eslintrc.json` and `.stylelintrc.json` at the repo root are legacy configs written for the old
-vanilla-JS/CSS codebase (`public/assets/js`, `public/assets/css`) — they are **not** referenced by
-`npm run lint`, which uses the flat `eslint.config.mjs` (Next core-web-vitals + TypeScript rules)
-against `src/`.
+There is no test suite / test runner configured in this repo. Always run `npm run lint`, `npx tsc --noEmit`, and `npm run build` after changes.
 
 ## Architecture
 
 ### App Router structure (`src/app`)
 
-- `layout.tsx` — root layout. Sets metadata, and loads Google Fonts, Bootstrap, Bootstrap Icons, AOS,
-  GLightbox, and Swiper CSS/JS, plus `/assets/css/redesign.css` and `/assets/js/main.js`, via plain
-  `<link>`/`<script>` tags pointing into `public/assets/` (see below) — not npm packages.
-- `page.tsx` — homepage; just composes the section components from `src/components` in order
-  (Hero, About, Experience, Skills, WorkGrid, Contact).
-- `work/[slug]/page.tsx` — per-project detail page. Uses `generateStaticParams`/`generateMetadata`
-  and looks up the project by slug in `src/data/projects.ts`, rendering it via `ProjectDetail`.
-  Its `params` prop is typed as a plain `{ slug: string }` object rather than a `Promise` — given
-  this repo's AGENTS.md warning about non-standard Next.js API changes in this version, verify
-  against `node_modules/next/dist/docs/` (if present) before assuming either convention is correct
-  when touching this file.
+- `layout.tsx` — root layout. Sets metadata, viewport (`#0E0E0D`), Person JSON-LD, loads `Geist` via `next/font/google`, imports `../styles/portfolio.css`, and wraps children with `Nav` and `Footer`.
+- `page.tsx` — homepage; composes section components in order: `Hero` → `About` → `FeaturedTitles` → `DesignCraft` → `WorkGrid` → `Experience` → `Contact`.
+- `work/[slug]/page.tsx` — per-project detail page. Uses `dynamicParams = false`, `generateStaticParams`, `generateMetadata`, awaits `params: Promise<{ slug: string }>` (Next.js 16 convention), and renders `ProjectDetail`.
+- `api/contact/route.ts` — `POST /api/contact` endpoint with honeypot validation and email delivery via the Resend API (`RESEND_API_KEY` env var).
+- `opengraph-image.tsx`, `robots.ts`, `sitemap.ts` — Next.js metadata routes.
 
 ### Components (`src/components`)
 
-One component per homepage section (`Hero`, `About`, `Experience`, `Skills`, `WorkGrid`, `Contact`,
-`Nav`, `Footer`), plus:
-- `ProjectDetail` — renders a single project's full detail page (used by `work/[slug]`).
-- `GenerativeBackground` — decorative canvas-based procedural grid animation (`"use client"`).
-- `SystemStatusLine` — decorative rotating "compiling terrain chunk..."-style status text
-  (`"use client"`), reinforcing the game-dev/HUD visual theme.
+- Section components: `Nav`, `Hero`, `About`, `FeaturedTitles`, `DesignCraft`, `WorkGrid`, `Experience`, `Contact`, `Footer`.
+- Shared/interactive helpers:
+  - `GenerativeBackground` — DPR-aware interactive hero canvas (`"use client"`), paused off-screen or when tab is hidden, static for `prefers-reduced-motion`.
+  - `ScrollReveal` — lightweight `IntersectionObserver` reveal wrapper (`"use client"`).
+  - `ProjectMedia` — `<Image>` + hover/focus-triggered `preload="none"` MP4 demo video playback (`"use client"`).
+  - `ProceduralCover` — deterministic SVG grid cover for projects without screenshots.
+  - `LightboxGallery` — native `<dialog>` screenshot zoom viewer (`"use client"`).
+  - `ProjectDetail` — case-study view with YouTube embeds, MP4 demos, `LightboxGallery`, `ProceduralCover` fallback, and prev/next navigation synced with `orderedProjects`.
+  - `Icons` — inline SVGs (no Bootstrap or Bootstrap Icons dependency).
 
-Imports are relative (`../components/...`, `../data/...`), not the `@/*` path alias — the alias is
-configured in `tsconfig.json` but not currently used anywhere; match existing style unless asked to
-change it.
+Imports are relative (`../components/...`, `../data/...`); match existing style unless asked to change it.
 
 ### Data (`src/data`)
 
-Typed content, not fetched from anywhere — plain arrays that drive rendering:
-- `projects.ts` — `Project` type + array. Backs `WorkGrid` (cards) and `work/[slug]` (detail pages).
-  Adding a project = adding an entry here (image paths point into `public/assets/img/`).
-- `experience.ts` — `Experience` type + array. Backs the `Experience` timeline component.
+- `site.ts` — canonical URL (`SITE_URL`), site metadata strings, centralized `CONTACT_EMAIL`, `PHONE_DISPLAY`, `PHONE_HREF`, `LOCATION`, `SOCIALS`, and `yearsOfExperience()`.
+- `projects.ts` — `Project` type, `projects` array, and `orderedProjects` (canonical display order shared by `WorkGrid` and `ProjectDetail`).
+- `craft.ts` — `CraftPillar` definitions and `toolbox` list backing `DesignCraft`.
+- `experience.ts` — `Experience` type and `experienceList` backing `Experience`.
 
-### How the legacy assets are wired in (`public/assets`)
+### Styling & Assets
 
-`layout.tsx` loads `/assets/js/main.js` and vendor bundles as raw `<script>` tags, so this legacy,
-DOM-querying vanilla JS (`public/assets/js/app.js` orchestrator + `components/Navigation.js`,
-`Portfolio.js`, `ContactForm.js`, `Animations.js`) executes independently of React, in the same DOM
-React controls. When editing interactive pieces of `Nav`, `WorkGrid`, or `Contact`, check whether the
-corresponding legacy JS module also targets those elements (by id/class) — id/class renames on the
-React side can silently break the legacy script's DOM queries, and vice versa.
-
-Styling is similarly split: `public/assets/css/redesign.css` (loaded in `layout.tsx`) is the active
-stylesheet for the current design; the modular `base/`/`layout/`/`components/`/`pages/`/`themes/`
-CSS layers described in `ARCHITECTURE.md` are the older per-section stylesheets and may or may not
-still be loaded — check `layout.tsx` and `redesign.css`'s `@import`s before assuming a given class
-is styled from one file vs. the other.
-
-`public/assets/img/` mixes original raster images with generated `.webp` versions
-(`scripts/optimize-images.js`). `scripts/*.js` are standalone Node maintenance scripts (image
-optimization, legacy HTML rewriting) — not part of the Next.js build.
-
-### Known non-functional piece
-
-`Contact.tsx`'s submit handler is a stub (`setTimeout` → fake success), not wired to any backend.
-`forms/contact.php` is the old template's PHP mailer and won't run on Vercel/static hosting — if
-asked to make the contact form actually send mail, this needs a real endpoint (e.g. a Vercel-hosted
-API route or a form/email marketplace integration), not a revival of the PHP script.
+- `src/styles/portfolio.css` — single consolidated minimal dark editorial stylesheet (`#0E0E0D` background, `#ECEAE4` text, `#D6B25E` accent gold).
+- `public/assets/` — contains only active project images/MP4 demos (`img/`) and downloadable resume (`CV/CV.pdf`).

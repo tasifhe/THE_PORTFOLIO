@@ -3,8 +3,12 @@ export type Project = {
   title: string;
   category: string[];
   status: "Released" | "Completed" | "In Progress" | "Coming Soon";
-  /** Shown first, in the "Shipped & upcoming titles" showcase. */
+  /** Shown first, in the "Featured Projects" showcase. */
   featured?: boolean;
+  /** Short proof pill shown on featured project rows. */
+  highlight?: string;
+  /** Curiosity-sparking 1-sentence design problem teaser for featured rows. */
+  designFocus?: string;
   heroImage?: string;
   /** Short, muted, looping MP4 that plays when a card is hovered. */
   demoVideo?: string;
@@ -30,6 +34,8 @@ export const projects: Project[] = [
     category: ["Mobile", "Systems"],
     status: "Released",
     featured: true,
+    highlight: "Out now on Google Play",
+    designFocus: "Balancing expedition risk against base-building upgrades so neither loop overshadows the other.",
     hook: "Build a train, survive the wasteland and bring an underground rail shelter back to life. Out now on Google Play.",
     problem: "A survival-builder needs two loops that feed each other: a base you want to grow and expeditions worth risking. Without that, it turns into either an idle game or a repetitive runner.",
     approach: "Expeditions through the Lush Forest, Dark Forest and Desert bring back wood, stone and loot, which go into the train (carts, cannons, mods) and into Shelter 7 (Upgrade Room, Research Room, Control Hub, Bot Deck, new settlers). Each run pushes the line further, and each upgrade makes the next run possible.",
@@ -50,6 +56,8 @@ export const projects: Project[] = [
     category: ["Mobile", "Puzzle"],
     status: "Coming Soon",
     featured: true,
+    highlight: "150 hand-tuned levels · Solo",
+    designFocus: "Eliminating luck from sort puzzles so every board rewards planning ahead across 150 escalating levels.",
     hook: "A van-sort puzzle: tap vans to the docks, match parcel colours and clear the depot before the tray fills up. Built solo, from design to release build.",
     problem: "Sort puzzles often fall back on random boards, so a win feels like luck. I wanted every level to be solvable by planning ahead, while 150 levels still felt fresh.",
     approach: "Parcels arrive in a fixed order, so a better plan always wins. Pressure comes from limited docks and vans that block each other. New twists arrive steadily: turntables, garages, car lifts, locks and keys, two-colour vans, and fragile, oversized and express parcels. Boss boards, Rush combos, a morning/noon/night shift structure and Undo/Swap/Valet/Tray+ boosters set the pacing.",
@@ -61,7 +69,7 @@ export const projects: Project[] = [
     role: "Solo Developer: Design, Code, Levels",
     screenshots: [],
     heroImage: "/assets/img/games/parcel-jam.jpg",
-    youtubeId: "_nXRMXtL7BU",
+    youtubeId: "KP-7qQFOXnw",
   },
   {
     slug: "tap-arrow-flow",
@@ -69,6 +77,8 @@ export const projects: Project[] = [
     category: ["3D", "Mobile", "Puzzle"],
     status: "Coming Soon",
     featured: true,
+    highlight: "500+ 3D levels",
+    designFocus: "Translating flat arrow-escape puzzles into readable 3D space where every clear reveals a hidden model.",
     hook: "A 3D arrow puzzle: tap the arrows out of a 3D shape in the right order to reveal the model hidden inside. 500+ levels to untangle.",
     problem: "Arrow-escape puzzles are usually flat grids. Moving them into 3D adds depth and a reveal payoff, but every level has to stay readable from any camera angle.",
     approach: "Arrows are packed around a hidden 3D model, and each one can only leave if its path is clear. Players rotate the shape to read blocking order, and clearing the puzzle reveals the model, which rewards every level.",
@@ -96,8 +106,8 @@ export const projects: Project[] = [
     duration: "1 Month",
     role: "Lead Developer",
     screenshots: [
-      { src: "/assets/img/PGW/PGW_SS1 (2).jpg", caption: "Chunk boundary streaming during continuous player traversal." },
-      { src: "/assets/img/PGW/PGW_SS1 (3).jpg", caption: "Compute-shader density field calculations rendering in real-time." }
+      { src: "/assets/img/PGW/PGW_SS1 (2).webp", caption: "Chunk boundary streaming during continuous player traversal." },
+      { src: "/assets/img/PGW/PGW_SS1 (3).webp", caption: "Compute-shader density field calculations rendering in real-time." }
     ],
     heroImage: "/assets/img/PGW/PGW_Infinite.webp",
     demoVideo: "/assets/img/PGW/pgw-demo.mp4",
@@ -286,3 +296,25 @@ export const projects: Project[] = [
     screenshots: [],
   }
 ];
+
+const DISPLAY_ORDER = [
+  "drive-train",
+  "parcel-jam",
+  "tap-arrow-flow",
+  "pcp",
+  "drawnscape",
+  "rawwar",
+  "pgw",
+  "pgw-forest",
+  "tpc",
+  "protocol-zero",
+  "greybox-vertical-slice",
+];
+
+const orderRank = (p: Project) => {
+  const i = DISPLAY_ORDER.indexOf(p.slug);
+  return i === -1 ? DISPLAY_ORDER.length : i;
+};
+
+export const orderedProjects: Project[] = [...projects].sort((a, b) => orderRank(a) - orderRank(b));
+
