@@ -9,7 +9,7 @@ Rebuild:
 pip install python-docx
 python cv/build_cv.py cv/Tasif_Hossain_Emon_CV.docx cv/cv.html
 "/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" --headless=new --no-pdf-header-footer \
-  --print-to-pdf="$PWD/public/assets/CV/CV.pdf" "file:///$PWD/cv/cv.html"
+  --print-to-pdf="G:/GitRepos/tasifHE.github.io/public/assets/CV/CV.pdf" \n  "file:///G:/GitRepos/tasifHE.github.io/cv/cv.html"
 ```
 
 `public/assets/CV/CV.pdf` is what the site's "Download CV" links serve.

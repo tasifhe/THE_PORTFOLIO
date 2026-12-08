@@ -55,6 +55,18 @@ EXPERIENCE = [
 ]
 EARLIER = "Senior Game Developer, Lucid Labs (India), 2021 – 2022  ·  Junior Game Developer, MindFisher, 2020"
 
+SITE = "https://www.tasifhe.grandfleet.studio"
+PLAY = "https://play.google.com/store/apps/details?id="
+URLS = {  # project -> (portfolio case study, store page or None)
+    "Drive-Train": (SITE + "/work/drive-train", PLAY + "com.grandfleet.drivetrain"),
+    "Parcel Jam": (SITE + "/work/parcel-jam", None),
+    "Tap Arrow Flow": (SITE + "/work/tap-arrow-flow", None),
+    "Drawnscape": (SITE + "/work/drawnscape", PLAY + "com.Grandfleet.Drawnscape"),
+    "Project Crack Platoon": (SITE + "/work/pcp", None),
+    "Protocol Zero": (SITE + "/work/protocol-zero", None),
+}
+COMPANY_URLS = {"GRANDFLEET": "https://grandfleet.studio"}
+
 PROJECTS = [
     ("Drive-Train", "Released on Google Play", "Train-building survival: build a train, cross the wasteland, restore a rail shelter. Design & development."),
     ("Parcel Jam", "Coming soon · Solo", "Van-sort colour-match puzzle. Designed, coded and built all 150 levels alone (Unity 6, URP, LevelPlay)."),
@@ -86,6 +98,7 @@ FONT = "Arial"
 INK = RGBColor(0x1A, 0x1A, 0x1A)
 MUTED = RGBColor(0x5F, 0x5F, 0x5A)
 ACCENT = RGBColor(0x8A, 0x6A, 0x1E)  # print-safe version of the site gold
+LINK = RGBColor(0x1F, 0x4E, 0x8C)  # muted blue, reads as a link on screen and in print
 
 doc = Document()
 sec = doc.sections[0]
@@ -123,14 +136,18 @@ def run(p, text, size=None, bold=False, color=None, italic=False, spacing=None):
     return r
 
 
-def link(p, text, url, size=None, color=MUTED):
+def link(p, text, url, size=None, color=None, bold=False):
+    """External hyperlink run. rPr children follow the OOXML schema order."""
+    color = color if color is not None else LINK
     rel = p.part.relate_to(url, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink", is_external=True)
     h = OxmlElement("w:hyperlink"); h.set(qn("r:id"), rel)
     r = OxmlElement("w:r"); rpr = OxmlElement("w:rPr")
     f = OxmlElement("w:rFonts"); f.set(qn("w:ascii"), FONT); f.set(qn("w:hAnsi"), FONT); rpr.append(f)
+    if bold: rpr.append(OxmlElement("w:b"))
     c = OxmlElement("w:color"); c.set(qn("w:val"), str(color)); rpr.append(c)
     if size:
-        s = OxmlElement("w:sz"); s.set(qn("w:val"), str(int(size * 2))); rpr.append(s)
+        z = OxmlElement("w:sz"); z.set(qn("w:val"), str(int(size * 2))); rpr.append(z)
+    u = OxmlElement("w:u"); u.set(qn("w:val"), "single"); rpr.append(u)
     r.append(rpr)
     t = OxmlElement("w:t"); t.text = text; t.set(qn("xml:space"), "preserve"); r.append(t)
     h.append(r); p._p.append(h)
@@ -179,7 +196,8 @@ p = para(0, 0); run(p, SUMMARY)
 heading("Experience")
 for i, (role, company, dates, bullets) in enumerate(EXPERIENCE):
     p = para(6 if i else 0, 1); right_tab(p)
-    run(p, role, bold=True, size=10); run(p, "  ·  " + company, size=10)
+    run(p, role, bold=True, size=10); run(p, "  ·  ", size=10)
+    link(p, company, COMPANY_URLS[company], 10) if company in COMPANY_URLS else run(p, company, size=10)
     run(p, "\t" + dates, size=9, color=MUTED)
     for b in bullets: bullet(b)
 p = para(6, 0)
@@ -187,9 +205,11 @@ run(p, "Earlier roles: ", bold=True, size=9, color=MUTED); run(p, EARLIER, size=
 
 heading("Selected Projects")
 for name, status, desc in PROJECTS:
-    p = para(0, 2.5); right_tab(p)
-    run(p, name, bold=True); run(p, "\t" + status, size=8.5, color=MUTED)
-    p = para(0, 3); run(p, desc)
+    page, store = URLS[name]
+    p = para(0, 3)
+    link(p, name, page, bold=True); run(p, "  ·  ", size=8.5, color=MUTED)
+    link(p, status, store, 8.5) if store else run(p, status, size=8.5, color=MUTED)
+    run(p, "  ·  ", size=8.5, color=MUTED); run(p, desc)
 
 heading("Skills")
 for label, val in SKILLS:
@@ -224,12 +244,14 @@ H.append('</header>')
 H.append(f'<h2>Profile</h2><p>{e(SUMMARY)}</p>')
 H.append('<h2>Experience</h2>')
 for role, company, dates, bullets in EXPERIENCE:
-    H.append(f'<div class="job"><div class="row"><span><b>{e(role)}</b> · {e(company)}</span><span class="date">{e(dates)}</span></div><ul>'
+    H.append(f'<div class="job"><div class="row"><span><b>{e(role)}</b> · {(f'<a href="{e(COMPANY_URLS[company])}">{e(company)}</a>' if company in COMPANY_URLS else e(company))}</span><span class="date">{e(dates)}</span></div><ul>'
              + ''.join(f'<li>{e(b)}</li>' for b in bullets) + '</ul></div>')
 H.append(f'<p class="earlier"><b>Earlier roles:</b> {e(EARLIER)}</p>')
 H.append('<h2>Selected Projects</h2><div class="projects">')
 for name, status, desc in PROJECTS:
-    H.append(f'<div class="proj"><div class="row"><b>{e(name)}</b><span class="date">{e(status)}</span></div><p>{e(desc)}</p></div>')
+    page, store = URLS[name]
+    st = f'<a href="{e(store)}">{e(status)}</a>' if store else e(status)
+    H.append(f'<div class="proj"><div class="row"><b><a href="{e(page)}">{e(name)}</a></b><span class="date">{st}</span></div><p>{e(desc)}</p></div>')
 H.append('</div><h2>Skills</h2><dl>')
 for label, val in SKILLS:
     H.append(f'<dt>{e(label)}</dt><dd>{e(val)}</dd>')
@@ -242,7 +264,7 @@ CSS = """
 @page { size: A4; margin: 11mm 15mm; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: Arial, Helvetica, sans-serif; font-size: 9pt; line-height: 1.36; color: #1a1a1a; }
-a { color: inherit; text-decoration: none; }
+a { color: #1f4e8c; text-decoration: underline; text-decoration-thickness: .5pt; text-underline-offset: 1.5pt; }
 h1 { font-size: 22pt; letter-spacing: -0.01em; line-height: 1.1; }
 .title { font-size: 11pt; color: #5f5f5a; margin: 2px 0 7px; }
 .contact { font-size: 8.8pt; color: #5f5f5a; }
